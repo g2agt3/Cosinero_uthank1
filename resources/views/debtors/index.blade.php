@@ -27,7 +27,7 @@
                             <td class="px-5 py-4">{{ $debtor->occupation }}</td>
                             <td class="px-5 py-4 text-right tabular-nums">₱{{ number_format($debtor->credit_limit, 2) }}</td>
                             <td class="px-5 py-4 text-right">
-                                <a href="{{ route('debtors.show', $debtor) }}"
+                                <a href="{{ route('debtor.show', $debtor) }}"
                                     aria-label="View {{ $debtor->fname }} {{ $debtor->lname }}"
                                     class="rounded-md bg-teal-50 px-3 py-2 font-semibold text-teal-800 hover:bg-teal-100 dark:bg-teal-950 dark:text-teal-200 dark:hover:bg-teal-900">
                                     View
