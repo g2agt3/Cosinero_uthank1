@@ -1,4 +1,4 @@
-<x-layouts.app title="Debtors">
+<x-layouts.app title="Loans">
     <div class="flex flex-col gap-5">
         <div>
             <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Loans</h1>
@@ -18,6 +18,7 @@
                         <th scope="col" class="px-5 py-3 font-semibold">Term</th>
                         <th scope="col" class="px-5 py-3 text-right font-semibold">Principal</th>
                         <th scope="col" class="px-5 py-3 text-right font-semibold">Balance</th>
+                        <th scope="col" class="px-5 py-3"><span class="sr-only">Actions</span></th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
@@ -26,7 +27,7 @@
                             <th scope="row" class="px-5 py-4 font-semibold">{{ $loan->id }}</th>
                             <th scope="row" class="px-5 py-4 font-semibold">{{ $loan->debtor->lname }}, {{ $loan->debtor->fname }}</th>
                             <td class="px-5 py-4">{{ $loan->type }}</td>
-                            <td class="px-5 py-4">{{ $loan->term }} months</td>
+                            <td class="px-5 py-4">{{ $loan->terms }} months</td>
                             <td class="px-5 py-4 text-right tabular-nums">₱{{ number_format($loan->principal, 2) }}</td>
                             <td class="px-5 py-4 text-right tabular-nums">₱{{ number_format($loan->totalbalance, 2) }}</td>
                             <td class="px-5 py-4 text-right">
@@ -39,7 +40,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-10 text-center text-stone-600 dark:text-stone-400">No loans to display.</td>
+                            <td colspan="7" class="px-5 py-10 text-center text-stone-600 dark:text-stone-400">No loans to display.</td>
                         </tr>
                     @endforelse
                 </tbody>
